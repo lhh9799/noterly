@@ -253,6 +253,7 @@
     "dialog_picker_dateTime_header_time": "Ώρα",
     "dialog_picker_dateTime_button_selectDate": "Επιλέξτε ημερομηνία",
     "dialog_picker_dateTime_button_selectTime": "Επιλέξτε ώρα",
+    "dialog_picker_dateTime_pastTime": "Αυτή η ώρα έχει ήδη περάσει. Επιλέξτε μεταγενέστερη ώρα ή άλλη ημέρα.",
     "dialog_picker_repetition_title": "Επιλέξτε διάρκεια επανάληψης",
     "dialog_picker_repetition_subtitle": "επαναλαμβάνεται {durationString}",
     "@dialog_picker_repetition_subtitle": {

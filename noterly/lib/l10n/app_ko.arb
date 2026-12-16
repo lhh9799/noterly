@@ -124,6 +124,7 @@
     "dialog_picker_dateTime_header_time": "시⁠간",
     "dialog_picker_dateTime_button_selectDate": "날⁠짜 선⁠택",
     "dialog_picker_dateTime_button_selectTime": "시⁠간 선⁠택",
+    "dialog_picker_dateTime_pastTime": "이⁠미 지⁠난 시⁠간⁠입⁠니⁠다⁠. 더 늦⁠은 시⁠간⁠이⁠나 다⁠른 날⁠을 고⁠르⁠세⁠요⁠.",
     "dialog_picker_repetition_title": "반⁠복 주⁠기 선⁠택",
     "dialog_picker_repetition_subtitle": "{durationString} 반⁠복",
     "dialog_picker_repetition_field_number_label": "숫⁠자",

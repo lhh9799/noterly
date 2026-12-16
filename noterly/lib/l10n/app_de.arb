@@ -253,6 +253,7 @@
     "dialog_picker_dateTime_header_time": "Uhrzeit",
     "dialog_picker_dateTime_button_selectDate": "Datum wählen",
     "dialog_picker_dateTime_button_selectTime": "Uhrzeit wählen",
+    "dialog_picker_dateTime_pastTime": "Diese Uhrzeit ist schon vorbei. Wähle eine spätere Uhrzeit oder einen anderen Tag.",
     "dialog_picker_repetition_title": "Intervall wählen",
     "dialog_picker_repetition_subtitle": "Wiederholt sich {durationString}",
     "@dialog_picker_repetition_subtitle": {

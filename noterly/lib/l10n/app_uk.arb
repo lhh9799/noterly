@@ -253,6 +253,7 @@
     "dialog_picker_dateTime_header_time": "Час",
     "dialog_picker_dateTime_button_selectDate": "Обрати дату",
     "dialog_picker_dateTime_button_selectTime": "Обрати час",
+    "dialog_picker_dateTime_pastTime": "Цей час уже минув. Виберіть пізніший час або інший день.",
     "dialog_picker_repetition_title": "Обрати інтервал повтору",
     "dialog_picker_repetition_subtitle": "повторювати {durationString}",
     "@dialog_picker_repetition_subtitle": {
