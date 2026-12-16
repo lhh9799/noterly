@@ -253,6 +253,7 @@
     "dialog_picker_dateTime_header_time": "Время",
     "dialog_picker_dateTime_button_selectDate": "Выбрать дату",
     "dialog_picker_dateTime_button_selectTime": "Выбрать время",
+    "dialog_picker_dateTime_pastTime": "Это время уже прошло. Выберите более позднее время или другой день.",
     "dialog_picker_repetition_title": "Выберите продолжительность повтора",
     "dialog_picker_repetition_subtitle": "повторять {durationString}",
     "@dialog_picker_repetition_subtitle": {

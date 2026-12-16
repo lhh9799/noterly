@@ -253,6 +253,7 @@
     "dialog_picker_dateTime_header_time": "Time",
     "dialog_picker_dateTime_button_selectDate": "Select date",
     "dialog_picker_dateTime_button_selectTime": "Select time",
+    "dialog_picker_dateTime_pastTime": "This time has already passed. Pick a later time or another day.",
     "dialog_picker_repetition_title": "Select repeat duration",
     "dialog_picker_repetition_subtitle": "repeats {durationString}",
     "@dialog_picker_repetition_subtitle": {

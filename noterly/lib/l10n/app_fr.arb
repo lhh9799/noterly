@@ -253,6 +253,7 @@
     "dialog_picker_dateTime_header_time": "Heure",
     "dialog_picker_dateTime_button_selectDate": "Sélectionner une date",
     "dialog_picker_dateTime_button_selectTime": "Sélectionner l'heure",
+    "dialog_picker_dateTime_pastTime": "Cette heure est déjà passée. Choisissez une heure plus tardive ou un autre jour.",
     "dialog_picker_repetition_title": "Sélectionnez la durée de répétition",
     "dialog_picker_repetition_subtitle": "Se répète {durationString}",
     "@dialog_picker_repetition_subtitle": {
