@@ -57,11 +57,11 @@ lets you add, finish and snooze them from the watch, and raises alarms on the wa
 **Send to watch** on. The two apps only connect when they are signed with the same key. A language picked for this app
 under Settings > System > Language is used on the watch too.
 
-Latest releases: phone app **v1.17.2**, watch app **v1.2.0** (as of 2026-12-16).
+Latest releases: phone app **v1.18.0**, watch app **v1.2.0** (as of 2026-12-19).
 
 | Phone app | Compatible watch app |
 |---|---|
-| v1.8.1, v1.8.2, v1.9.0, v1.10.0, v1.11.0, v1.12.0, v1.12.1, v1.13.0, v1.14.0, v1.15.0, v1.15.1, v1.15.2, v1.16.0, v1.16.1, v1.17.0, v1.17.1, v1.17.2 | v1.0.1, v1.1.0, v1.2.0 |
+| v1.8.1, v1.8.2, v1.9.0, v1.10.0, v1.11.0, v1.12.0, v1.12.1, v1.13.0, v1.14.0, v1.15.0, v1.15.1, v1.15.2, v1.16.0, v1.16.1, v1.17.0, v1.17.1, v1.17.2, v1.18.0 | v1.0.1, v1.1.0, v1.2.0 |
 | v1.7.0, v1.8.0 | v1.0.0 |
 | v1.5.0, v1.6.0 | none (no watch sync yet) |
 
@@ -78,6 +78,7 @@ Latest releases: phone app **v1.17.2**, watch app **v1.2.0** (as of 2026-12-16).
   reminders and *Watch notifications* turns the option off altogether
 - 💤 Snooze reminders for a customisable amount of time
 - ✅ Mark reminders as done from the notification; done reminders move to the Archive
+- 🔘 Turn a reminder's notifications off and on with its switch in the list, without archiving it; reminders switched off are not sent to the watch either. *Reminder switches* in Settings hides the switches
 - 👉 Swipe reminders in the list to archive or delete them (with Undo). In Settings, choose what a right and a left
   swipe do (Archive, Delete or Do nothing), or turn swiping off
 - 💾 Export all reminders, archived ones included, to a JSON file, and import them again with Merge or Replace
