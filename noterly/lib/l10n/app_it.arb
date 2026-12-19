@@ -84,6 +84,8 @@
     "page_settings_notifications_dismissible_subtitle": "Mostra l'opzione «Invia all'orologio» nei promemoria. Se disattivi questa impostazione, nessun promemoria viene inviato all'orologio e nessuna notifica si può scorrere via.",
     "page_settings_notifications_dismissibleByDefault_title": "Invia all'orologio per impostazione predefinita",
     "page_settings_notifications_dismissibleByDefault_subtitle": "Attiva «Invia all'orologio» per i nuovi promemoria.",
+    "page_settings_notifications_reminderSwitches_title": "Interruttori dei promemoria",
+    "page_settings_notifications_reminderSwitches_subtitle": "Mostra un interruttore su ogni promemoria dell'elenco per disattivarne e riattivarne le notifiche senza archiviarlo. Se disattivi questa impostazione, tutti i promemoria inviano notifiche.",
     "page_settings_header_backup": "Backup",
     "page_settings_header_google_backup": "Backup di Google",
     "page_settings_google_backup_reminders_title": "Backup dei promemoria",

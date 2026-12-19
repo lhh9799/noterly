@@ -196,13 +196,19 @@ class NotificationManager {
     var shownIds = notifications.map((n) => n.id).toList();
 
     for (var item in AppManager.instance.notifier.value) {
+      if (item.archived) continue;
+
+      if (!_isOn(item)) {
+        // Switched off in the list: remove its notification or its scheduled one
+        await cancelNotification(item.id);
+        continue;
+      }
+
       if (shownIds.contains(item.id.hashCode)) {
         // Notification is already shown. We don't need to do anything, as the notification will be updated when the item is updated.
         // This is either done when editing a notification, or when force updating all notifications.
         continue;
       }
-
-      if (item.archived) continue;
 
       if (item.isRepeating) {
         await updateRepeatingNotification(item);
@@ -218,13 +224,15 @@ class NotificationManager {
 
   bool _isDismissible(NotificationItem item) => AppManager.instance.data.dismissibleNotificationsEnabled && item.dismissible;
 
+  bool _isOn(NotificationItem item) => AppManager.instance.data.isOn(item);
+
   /// Re-posts every notification so that a change to a global notification setting takes effect: shown notifications
   /// are updated in place, and the rest are rescheduled.
   Future refreshAllNotifications() async {
     var shownIds = (await _plugin.getActiveNotifications()).map((n) => n.id).toSet();
 
     for (var item in AppManager.instance.notifier.value) {
-      if (item.archived) continue;
+      if (!_isOn(item)) continue;
       if (shownIds.contains(item.id.hashCode)) await _showNotification(item);
     }
 
@@ -239,6 +247,7 @@ class NotificationManager {
   /// Updates a single notification. If the notification is already shown, it is cancelled.
   Future showOrUpdateNotification(NotificationItem item) async {
     if (item.archived) return;
+    if (!_isOn(item)) return cancelNotification(item.id);
 
     if (await _notificationIsShown(item)) await cancelNotification(item.id);
 
@@ -249,6 +258,7 @@ class NotificationManager {
   Future updateRepeatingNotification(NotificationItem item) async {
     if (item.archived) return;
     if (!item.isRepeating) return;
+    if (!_isOn(item)) return cancelNotification(item.id);
 
     var isShown = await _notificationIsShown(item);
     var now = DateTime.now();

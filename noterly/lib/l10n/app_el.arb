@@ -84,6 +84,8 @@
     "page_settings_notifications_dismissible_subtitle": "Εμφάνιση της επιλογής «Αποστολή στο ρολόι» στις υπενθυμίσεις. Όταν η ρύθμιση είναι απενεργοποιημένη, καμία υπενθύμιση δεν αποστέλλεται στο ρολόι και όλες οι ειδοποιήσεις είναι μόνιμες.",
     "page_settings_notifications_dismissibleByDefault_title": "Αποστολή στο ρολόι από προεπιλογή",
     "page_settings_notifications_dismissibleByDefault_subtitle": "Ενεργοποίηση της επιλογής «Αποστολή στο ρολόι» στις νέες υπενθυμίσεις.",
+    "page_settings_notifications_reminderSwitches_title": "Διακόπτες υπενθυμίσεων",
+    "page_settings_notifications_reminderSwitches_subtitle": "Εμφάνιση διακόπτη σε κάθε υπενθύμιση της λίστας για απενεργοποίηση και ενεργοποίηση των ειδοποιήσεών της χωρίς αρχειοθέτηση. Όταν η ρύθμιση είναι απενεργοποιημένη, όλες οι υπενθυμίσεις στέλνουν ειδοποιήσεις.",
     "page_settings_header_backup": "Αντίγραφα ασφαλείας",
     "page_settings_header_google_backup": "Αντίγραφα ασφαλείας Google",
     "page_settings_google_backup_reminders_title": "Αντίγραφο ασφαλείας υπενθυμίσεων",

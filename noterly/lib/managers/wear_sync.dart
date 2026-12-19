@@ -106,12 +106,14 @@ class WearSync {
           if (language != null) 'language': language,
         },
         'items': [
+          // A reminder switched off in the list is left out, so the watch neither lists it nor rings for it
           for (final item in data.notificationItems)
-            {
-              ...item.toJson(),
-              'upcoming': upcoming(item, now).map((e) => e.toIso8601String()).toList(),
-              'repeatLabel': item.repetitionData != null && repeatLabel != null ? repeatLabel(item.repetitionData!) : null,
-            },
+            if (item.archived || data.isOn(item))
+              {
+                ...item.toJson(),
+                'upcoming': upcoming(item, now).map((e) => e.toIso8601String()).toList(),
+                'repeatLabel': item.repetitionData != null && repeatLabel != null ? repeatLabel(item.repetitionData!) : null,
+              },
         ],
         'appliedCommands': data.appliedWearCommands,
       };

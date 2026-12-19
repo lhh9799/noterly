@@ -104,15 +104,21 @@ class ActiveNotificationsPage extends NavigationScreen {
       );
 
   Widget _getItem(BuildContext context, NotificationItem item) {
+    final data = AppManager.instance.data;
+    final showSwitch = data.reminderSwitchesEnabled;
+    // A reminder switched off stays in the list, dimmed
+    Widget dim(Widget child) => showSwitch && !item.enabled ? Opacity(opacity: 0.5, child: child) : child;
+    final subtitle = _getSubtitle(context, item);
+
     final tile = ListTile(
-      title: Text(item.title),
-      subtitle: _getSubtitle(context, item),
+      title: dim(Text(item.title)),
+      subtitle: subtitle == null ? null : dim(subtitle),
       minVerticalPadding: 14,
-      leading: ExpressiveColourBadge(colour: item.colour),
+      leading: dim(ExpressiveColourBadge(colour: item.colour)),
+      trailing: showSwitch ? Switch(value: item.enabled, onChanged: (value) => AppManager.instance.setItemEnabled(item, value)) : null,
       onTap: () => _onItemTap(context, item),
     );
 
-    final data = AppManager.instance.data;
     final right = data.swipeEnabled ? data.swipeRightAction : SwipeAction.none;
     final left = data.swipeEnabled ? data.swipeLeftAction : SwipeAction.none;
     if (right == SwipeAction.none && left == SwipeAction.none) return tile;

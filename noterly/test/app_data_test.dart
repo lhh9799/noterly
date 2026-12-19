@@ -1,7 +1,44 @@
+import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:noterly/models/app_data.dart';
+import 'package:noterly/models/notification_item.dart';
 
 void main() {
+  group('reminder switches', () {
+    NotificationItem item() => NotificationItem(id: 'a', title: 'Buy milk', body: '', colour: Colors.blue);
+
+    test('an old save file has the switches in use and every reminder on', () {
+      final data = AppData.fromJson({
+        'notificationItems': [
+          {'id': 'a', 'title': 'Buy milk', 'body': '', 'colour': 0xFF2196F3},
+        ],
+      });
+      expect(data.reminderSwitchesEnabled, isTrue);
+      expect(data.notificationItems.single.enabled, isTrue);
+    });
+
+    test('are kept through a save and load', () {
+      final data = AppData.defaults()
+        ..reminderSwitchesEnabled = false
+        ..notificationItems = [item()..enabled = false];
+
+      final loaded = AppData.fromJson(data.toJson());
+      expect(loaded.reminderSwitchesEnabled, isFalse);
+      expect(loaded.notificationItems.single.enabled, isFalse);
+    });
+
+    test('a reminder switched off notifies only while the switches are not in use, an archived one never', () {
+      final data = AppData.defaults();
+      expect(data.isOn(item()), isTrue);
+      expect(data.isOn(item()..enabled = false), isFalse);
+      expect(data.isOn(item()..archived = true), isFalse);
+
+      data.reminderSwitchesEnabled = false;
+      expect(data.isOn(item()..enabled = false), isTrue);
+      expect(data.isOn(item()..archived = true), isFalse);
+    });
+  });
+
   group('swipe settings', () {
     test('an old save file without them swipes to archive both ways', () {
       final data = AppData.fromJson({});

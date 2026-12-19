@@ -30,6 +30,13 @@ class AppData {
   SwipeAction swipeRightAction;
   SwipeAction swipeLeftAction;
 
+  /// Whether the active list shows an on/off switch on each reminder. When false, every reminder notifies, but each
+  /// keeps its own switch ([NotificationItem.enabled]) so it is restored when this is turned back on.
+  bool reminderSwitchesEnabled;
+
+  /// Whether [item] notifies: archived reminders never do, and a switched-off one only while the switches are in use.
+  bool isOn(NotificationItem item) => !item.archived && (!reminderSwitchesEnabled || item.enabled);
+
   /// The folder the automatic backup is written to (a tree URI from the system folder picker), or null when automatic
   /// backup is off. After a reinstall it may still be set while the app no longer has access to the folder.
   String? autoBackupFolderUri;
@@ -53,6 +60,7 @@ class AppData {
     this.swipeEnabled = true,
     this.swipeRightAction = SwipeAction.archive,
     this.swipeLeftAction = SwipeAction.archive,
+    this.reminderSwitchesEnabled = true,
     this.autoBackupFolderUri,
     this.autoBackupFolderName,
     this.googleBackupReminders = true,
@@ -71,6 +79,7 @@ class AppData {
       'swipeEnabled': swipeEnabled,
       'swipeRightAction': swipeRightAction.name,
       'swipeLeftAction': swipeLeftAction.name,
+      'reminderSwitchesEnabled': reminderSwitchesEnabled,
       'autoBackupFolderUri': autoBackupFolderUri,
       'autoBackupFolderName': autoBackupFolderName,
       'googleBackupReminders': googleBackupReminders,
@@ -91,6 +100,7 @@ class AppData {
         swipeEnabled: AppDataJsonParser<bool>('swipeEnabled', true).parse(json),
         swipeRightAction: AppDataJsonParser<SwipeAction>('swipeRightAction', SwipeAction.archive, parser: _parseSwipeAction).parse(json),
         swipeLeftAction: AppDataJsonParser<SwipeAction>('swipeLeftAction', SwipeAction.archive, parser: _parseSwipeAction).parse(json),
+        reminderSwitchesEnabled: AppDataJsonParser<bool>('reminderSwitchesEnabled', true).parse(json),
         autoBackupFolderUri: AppDataJsonParser<String?>('autoBackupFolderUri', null).parse(json),
         autoBackupFolderName: AppDataJsonParser<String?>('autoBackupFolderName', null).parse(json),
         googleBackupReminders: AppDataJsonParser<bool>('googleBackupReminders', true).parse(json),

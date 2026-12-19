@@ -84,6 +84,8 @@
     "page_settings_notifications_dismissible_subtitle": "Pokazuj w przypomnieniach opcję „Wyślij na zegarek”. Po wyłączeniu żadne przypomnienie nie jest wysyłane na zegarek, a powiadomień nie można zamknąć przesunięciem.",
     "page_settings_notifications_dismissibleByDefault_title": "Domyślnie wysyłaj na zegarek",
     "page_settings_notifications_dismissibleByDefault_subtitle": "Włączaj opcję „Wyślij na zegarek” w nowych przypomnieniach.",
+    "page_settings_notifications_reminderSwitches_title": "Przełączniki przypomnień",
+    "page_settings_notifications_reminderSwitches_subtitle": "Pokazuj przy każdym przypomnieniu na liście przełącznik do wyłączania i włączania jego powiadomień bez archiwizowania. Po wyłączeniu wszystkie przypomnienia wysyłają powiadomienia.",
     "page_settings_header_backup": "Kopia zapasowa",
     "page_settings_header_google_backup": "Kopia zapasowa Google",
     "page_settings_google_backup_reminders_title": "Kopia zapasowa przypomnień",
