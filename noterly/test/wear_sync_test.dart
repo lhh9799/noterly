@@ -36,7 +36,7 @@ void main() {
 
       expect(snapshot['schema'], 1);
       expect(snapshot['rev'], 128);
-      expect(snapshot['settings'], {'snoozeSeconds': 1800, 'dismissibleEnabled': true, 'dismissibleByDefault': false});
+      expect(snapshot['settings'], {'snoozeSeconds': 1800, 'dismissibleEnabled': true, 'dismissibleByDefault': false, 'reminderSwitches': true});
       expect(snapshot['appliedCommands'], ['old']);
 
       final items = snapshot['items'] as List;
@@ -55,12 +55,15 @@ void main() {
     test('leaves out reminders switched off in the list, only while the switches are in use', () {
       final off = single()..enabled = false;
       final done = (weekly()..enabled = false)..archived = true;
-      List ids(AppData appData) => (jsonDecode(jsonEncode(WearSync.buildSnapshot(appData, now: now)))['items'] as List).map((e) => e['id']).toList();
+      List ids(AppData appData, String key) => (jsonDecode(jsonEncode(WearSync.buildSnapshot(appData, now: now)))[key] as List).map((e) => e['id']).toList();
 
-      // Off: the watch neither lists it nor rings for it. Archived ones still go to the watch's archive.
-      expect(ids(data([off, done])), ['weekly']);
+      // Off: kept out of items, so an older watch app neither lists it nor rings for it; newer ones read switchedOff.
+      // Archived ones still go to the watch's archive.
+      expect(ids(data([off, done]), 'items'), ['weekly']);
+      expect(ids(data([off, done]), 'switchedOff'), ['single']);
       // With the switches turned off in the settings, every reminder notifies again
-      expect(ids(data([off, done])..reminderSwitchesEnabled = false), ['single', 'weekly']);
+      expect(ids(data([off, done])..reminderSwitchesEnabled = false, 'items'), ['single', 'weekly']);
+      expect(ids(data([off, done])..reminderSwitchesEnabled = false, 'switchedOff'), isEmpty);
     });
 
     test('carries the language picked for the app, which the watch app then shows', () {
@@ -108,6 +111,18 @@ void main() {
       final done = command(WearCommand.done, 'weekly', payload: {'seenDateTime': DateTime(2026, 10, 19, 9).toIso8601String()});
       expect(WearSync.decide(data([movedOn]), movedOn, done), WearCommandOutcome.ignore);
       expect(WearSync.decide(data([weekly()]), weekly(), done), WearCommandOutcome.apply);
+    });
+
+    test('the watch\'s switch applies unless the phone changed the reminder later or it is archived', () {
+      final switchOff = command(WearCommand.enable, 'single', payload: {'enabled': false});
+      expect(switchOff.enabled, isFalse);
+      expect(WearSync.decide(data([single()]), single(), switchOff), WearCommandOutcome.apply);
+
+      final editedLater = single()..updatedAt = now.add(const Duration(minutes: 5));
+      expect(WearSync.decide(data([editedLater]), editedLater, switchOff), WearCommandOutcome.ignore);
+      final archived = single()..archived = true;
+      expect(WearSync.decide(data([archived]), archived, switchOff), WearCommandOutcome.ignore);
+      expect(WearSync.decide(data([single()]), single(), command(WearCommand.enable, 'single')), WearCommandOutcome.ignore);
     });
 
     test('an update older than the phone\'s last edit is dropped', () {
