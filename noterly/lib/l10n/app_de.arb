@@ -84,6 +84,8 @@
     "page_settings_notifications_dismissible_subtitle": "Bei Erinnerungen die Option „An die Uhr senden“ anzeigen. Wenn deaktiviert, wird keine Erinnerung an die Uhr gesendet und Benachrichtigungen lassen sich nicht wegwischen.",
     "page_settings_notifications_dismissibleByDefault_title": "Standardmäßig an die Uhr senden",
     "page_settings_notifications_dismissibleByDefault_subtitle": "„An die Uhr senden“ bei neuen Erinnerungen aktivieren.",
+    "page_settings_notifications_reminderSwitches_title": "Schalter für Erinnerungen",
+    "page_settings_notifications_reminderSwitches_subtitle": "Bei jeder Erinnerung in der Liste einen Schalter anzeigen, um ihre Benachrichtigungen aus- und einzuschalten, ohne sie zu archivieren. Wenn deaktiviert, benachrichtigen alle Erinnerungen.",
     "page_settings_header_backup": "Sicherung",
     "page_settings_header_google_backup": "Google-Sicherung",
     "page_settings_google_backup_reminders_title": "Erinnerungen sichern",

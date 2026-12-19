@@ -147,6 +147,21 @@ class AppManager {
     }
   }
 
+  /// The switch on a reminder in the list: off removes its notification, on shows or schedules it again (a repeating
+  /// reminder moves on to its next time first, so one that was off past its time does not ring at once).
+  Future setItemEnabled(NotificationItem item, bool enabled) async {
+    item.enabled = enabled;
+    await editItem(item, deferNotificationManagerCall: true);
+
+    final notifications = NotificationManager.instance;
+    if (enabled && item.isRepeating) {
+      await notifications.cancelNotification(item.id);
+      await notifications.updateRepeatingNotification(item);
+    } else {
+      await notifications.showOrUpdateNotification(item);
+    }
+  }
+
   Future deleteItem(String id, {bool deferNotificationManagerCall = false}) async {
     var found = notifier.value.where((element) => element.id == id);
     if (found.isEmpty) {

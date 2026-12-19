@@ -52,6 +52,17 @@ void main() {
       expect(NotificationItem.fromJson(Map<String, dynamic>.from(items[1])).repetitionData!.weekdays, [1, 3, 5]);
     });
 
+    test('leaves out reminders switched off in the list, only while the switches are in use', () {
+      final off = single()..enabled = false;
+      final done = (weekly()..enabled = false)..archived = true;
+      List ids(AppData appData) => (jsonDecode(jsonEncode(WearSync.buildSnapshot(appData, now: now)))['items'] as List).map((e) => e['id']).toList();
+
+      // Off: the watch neither lists it nor rings for it. Archived ones still go to the watch's archive.
+      expect(ids(data([off, done])), ['weekly']);
+      // With the switches turned off in the settings, every reminder notifies again
+      expect(ids(data([off, done])..reminderSwitchesEnabled = false), ['single', 'weekly']);
+    });
+
     test('carries the language picked for the app, which the watch app then shows', () {
       final picked = jsonDecode(jsonEncode(WearSync.buildSnapshot(data([]), now: now, language: 'en-GB')));
       expect(picked['settings']['language'], 'en-GB');

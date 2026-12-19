@@ -24,6 +24,10 @@ class NotificationItem {
   /// items saved before the watch app existed.
   DateTime? updatedAt;
 
+  /// The switch on the reminder in the list. Off keeps the reminder in the list without notifying. It only takes effect
+  /// while the switches are turned on in the settings ([AppData.reminderSwitchesEnabled]).
+  bool enabled;
+
   bool get isImmediate => dateTime == null;
 
   bool get isScheduled => dateTime != null;
@@ -52,11 +56,12 @@ class NotificationItem {
     this.snoozeDateTime,
     this.dismissible = false,
     this.updatedAt,
+    this.enabled = true,
   });
 
   @override
   String toString() {
-    return 'NotificationItem(id: $id, title: $title, body: $body, dateTime: $dateTime, repetitionData: $repetitionData, colour: $colour, archived: $archived, archivedDateTime: $archivedDateTime, snoozeDateTime: $snoozeDateTime, dismissible: $dismissible, updatedAt: $updatedAt)';
+    return 'NotificationItem(id: $id, title: $title, body: $body, dateTime: $dateTime, repetitionData: $repetitionData, colour: $colour, archived: $archived, archivedDateTime: $archivedDateTime, snoozeDateTime: $snoozeDateTime, dismissible: $dismissible, updatedAt: $updatedAt, enabled: $enabled)';
   }
 
   DateTime get nextRepeatDateTime {
@@ -78,6 +83,7 @@ class NotificationItem {
         'snoozeDateTime': snoozeDateTime?.toIso8601String(),
         'dismissible': dismissible,
         'updatedAt': updatedAt?.toIso8601String(),
+        'enabled': enabled,
       };
 
   factory NotificationItem.fromJson(Map<String, dynamic> json) => NotificationItem(
@@ -92,5 +98,6 @@ class NotificationItem {
         snoozeDateTime: json['snoozeDateTime'] != null ? DateTime.parse(json['snoozeDateTime']) : null,
         dismissible: json['dismissible'] ?? false,
         updatedAt: json['updatedAt'] != null ? DateTime.parse(json['updatedAt']) : null,
+        enabled: json['enabled'] ?? true,
       );
 }

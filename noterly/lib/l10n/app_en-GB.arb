@@ -84,6 +84,8 @@
     "page_settings_notifications_dismissible_subtitle": "Show the Send to watch option on reminders. When off, no reminder is sent to the watch and every notification is ongoing.",
     "page_settings_notifications_dismissibleByDefault_title": "Send to watch by default",
     "page_settings_notifications_dismissibleByDefault_subtitle": "Turn on Send to watch for new reminders.",
+    "page_settings_notifications_reminderSwitches_title": "Reminder switches",
+    "page_settings_notifications_reminderSwitches_subtitle": "Show a switch on each reminder in the list to turn its notifications off and on without archiving it. When off, every reminder notifies.",
     "page_settings_header_backup": "Backup",
     "page_settings_header_google_backup": "Google backup",
     "page_settings_google_backup_reminders_title": "Back up reminders",

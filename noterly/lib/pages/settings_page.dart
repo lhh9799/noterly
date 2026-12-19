@@ -132,6 +132,18 @@ class _SettingsPageState extends State<SettingsPage> {
                     await AppManager.instance.saveSettings();
                   },
                 ),
+              SwitchListTile(
+                value: AppManager.instance.data.reminderSwitchesEnabled,
+                title: Text(Strings.of(context).page_settings_notifications_reminderSwitches_title),
+                subtitle: Text(Strings.of(context).page_settings_notifications_reminderSwitches_subtitle),
+                secondary: const Icon(Icons.toggle_on_outlined),
+                onChanged: (value) async {
+                  setState(() => AppManager.instance.data.reminderSwitchesEnabled = value);
+                  await AppManager.instance.saveSettings();
+                  // Reminders switched off stop or start notifying, depending on whether the switches are in use
+                  await NotificationManager.instance.updateAllNotifications();
+                },
+              ),
             ]),
             _getSpacer(),
             _getHeader(Strings.of(context).page_settings_header_swipe),

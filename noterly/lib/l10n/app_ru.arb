@@ -84,6 +84,8 @@
     "page_settings_notifications_dismissible_subtitle": "Показывать в напоминаниях параметр «Отправлять на часы». Если выключено, напоминания не отправляются на часы, а уведомления нельзя смахнуть.",
     "page_settings_notifications_dismissibleByDefault_title": "Отправлять на часы по умолчанию",
     "page_settings_notifications_dismissibleByDefault_subtitle": "Включать параметр «Отправлять на часы» в новых напоминаниях.",
+    "page_settings_notifications_reminderSwitches_title": "Переключатели напоминаний",
+    "page_settings_notifications_reminderSwitches_subtitle": "Показывать у каждого напоминания в списке переключатель, чтобы выключать и включать его уведомления без архивирования. Если выключено, все напоминания присылают уведомления.",
     "page_settings_header_backup": "Резервное копирование",
     "page_settings_header_google_backup": "Резервное копирование Google",
     "page_settings_google_backup_reminders_title": "Резервное копирование напоминаний",

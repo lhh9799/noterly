@@ -30,6 +30,8 @@
     "page_settings_notifications_dismissible_subtitle": "리⁠마⁠인⁠더⁠에 \"⁠워⁠치⁠로 보⁠내⁠기⁠\" 옵⁠션⁠을 표⁠시⁠합⁠니⁠다⁠. 끄⁠면 리⁠마⁠인⁠더⁠를 워⁠치⁠로 보⁠내⁠지 않⁠으⁠며⁠, 모⁠든 알⁠림⁠을 밀⁠어⁠서 지⁠울 수 없⁠습⁠니⁠다⁠.",
     "page_settings_notifications_dismissibleByDefault_title": "새 리⁠마⁠인⁠더⁠를 워⁠치⁠로 보⁠내⁠기",
     "page_settings_notifications_dismissibleByDefault_subtitle": "새 리⁠마⁠인⁠더⁠를 만⁠들 때 \"⁠워⁠치⁠로 보⁠내⁠기⁠\"⁠를 켜 둡⁠니⁠다⁠.",
+    "page_settings_notifications_reminderSwitches_title": "리⁠마⁠인⁠더 스⁠위⁠치",
+    "page_settings_notifications_reminderSwitches_subtitle": "목⁠록⁠의 리⁠마⁠인⁠더⁠마⁠다 스⁠위⁠치⁠를 표⁠시⁠해⁠, 보⁠관⁠하⁠지 않⁠고 알⁠림⁠만 끄⁠고 켤 수 있⁠습⁠니⁠다⁠. 끄⁠면 모⁠든 리⁠마⁠인⁠더⁠가 알⁠림⁠을 보⁠냅⁠니⁠다⁠.",
     "page_settings_header_backup": "백⁠업",
     "page_settings_header_google_backup": "Google 백⁠업",
     "page_settings_google_backup_reminders_title": "리⁠마⁠인⁠더 백⁠업",

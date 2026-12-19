@@ -84,6 +84,8 @@
     "page_settings_notifications_dismissible_subtitle": "Показувати в нагадуваннях параметр «Надсилати на годинник». Якщо вимкнути, нагадування не надсилатимуться на годинник, а жодне сповіщення не можна буде змахнути.",
     "page_settings_notifications_dismissibleByDefault_title": "Надсилати на годинник за умовчанням",
     "page_settings_notifications_dismissibleByDefault_subtitle": "Вмикати «Надсилати на годинник» для нових нагадувань.",
+    "page_settings_notifications_reminderSwitches_title": "Перемикачі нагадувань",
+    "page_settings_notifications_reminderSwitches_subtitle": "Показувати біля кожного нагадування в списку перемикач, щоб вимикати й вмикати його сповіщення без архівування. Якщо вимкнути, усі нагадування надсилатимуть сповіщення.",
     "page_settings_header_backup": "Резервне копіювання",
     "page_settings_header_google_backup": "Резервне копіювання Google",
     "page_settings_google_backup_reminders_title": "Резервне копіювання нагадувань",

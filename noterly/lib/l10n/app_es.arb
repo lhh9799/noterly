@@ -84,6 +84,8 @@
     "page_settings_notifications_dismissible_subtitle": "Muestra la opción «Enviar al reloj» en los recordatorios. Si se desactiva, no se envía ningún recordatorio al reloj y no se puede descartar ninguna notificación.",
     "page_settings_notifications_dismissibleByDefault_title": "Enviar al reloj de forma predeterminada",
     "page_settings_notifications_dismissibleByDefault_subtitle": "Activa «Enviar al reloj» en los recordatorios nuevos.",
+    "page_settings_notifications_reminderSwitches_title": "Interruptores de recordatorios",
+    "page_settings_notifications_reminderSwitches_subtitle": "Muestra un interruptor en cada recordatorio de la lista para desactivar y activar sus notificaciones sin archivarlo. Si se desactiva, todos los recordatorios envían notificaciones.",
     "page_settings_header_backup": "Copia de seguridad",
     "page_settings_header_google_backup": "Copia de seguridad de Google",
     "page_settings_google_backup_reminders_title": "Copia de seguridad de los recordatorios",

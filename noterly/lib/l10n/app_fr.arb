@@ -84,6 +84,8 @@
     "page_settings_notifications_dismissible_subtitle": "Afficher l'option « Envoyer à la montre » dans les rappels. Si ce paramètre est désactivé, aucun rappel n'est envoyé à la montre et toutes les notifications sont permanentes.",
     "page_settings_notifications_dismissibleByDefault_title": "Envoyer à la montre par défaut",
     "page_settings_notifications_dismissibleByDefault_subtitle": "Activer « Envoyer à la montre » pour les nouveaux rappels.",
+    "page_settings_notifications_reminderSwitches_title": "Interrupteurs des rappels",
+    "page_settings_notifications_reminderSwitches_subtitle": "Afficher un interrupteur sur chaque rappel de la liste pour désactiver et réactiver ses notifications sans l'archiver. Si ce paramètre est désactivé, tous les rappels envoient des notifications.",
     "page_settings_header_backup": "Sauvegarde",
     "page_settings_header_google_backup": "Sauvegarde Google",
     "page_settings_google_backup_reminders_title": "Sauvegarder les rappels",
