@@ -21,6 +21,7 @@ class WearCommand {
   static const update = 'update';
   static const delete = 'delete';
   static const restore = 'restore';
+  static const enable = 'enable';
 
   final String commandId;
   final String type;
@@ -54,6 +55,9 @@ class WearCommand {
 
   /// For create and update: null means "immediately".
   DateTime? get dateTime => _time('dateTime');
+
+  /// For enable: the reminder's on/off switch.
+  bool? get enabled => payload['enabled'] as bool?;
 
   RepetitionData? get repetitionData => payload['repetitionData'] != null ? RepetitionData.fromJson(Map<String, dynamic>.from(payload['repetitionData'])) : null;
 }
@@ -103,19 +107,26 @@ class WearSync {
           'snoozeSeconds': data.snoozeDuration.inSeconds,
           'dismissibleEnabled': data.dismissibleNotificationsEnabled,
           'dismissibleByDefault': data.dismissibleByDefault,
+          'reminderSwitches': data.reminderSwitchesEnabled,
           if (language != null) 'language': language,
         },
+        // A reminder switched off in the list is kept out of items, so a watch app too old to know the switch never
+        // rings for it. Newer watch apps list switchedOff too, dimmed, and can switch them on again.
         'items': [
-          // A reminder switched off in the list is left out, so the watch neither lists it nor rings for it
           for (final item in data.notificationItems)
-            if (item.archived || data.isOn(item))
-              {
-                ...item.toJson(),
-                'upcoming': upcoming(item, now).map((e) => e.toIso8601String()).toList(),
-                'repeatLabel': item.repetitionData != null && repeatLabel != null ? repeatLabel(item.repetitionData!) : null,
-              },
+            if (item.archived || data.isOn(item)) _snapshotItem(item, now, repeatLabel),
+        ],
+        'switchedOff': [
+          for (final item in data.notificationItems)
+            if (!item.archived && !data.isOn(item)) _snapshotItem(item, now, repeatLabel),
         ],
         'appliedCommands': data.appliedWearCommands,
+      };
+
+  static Map<String, dynamic> _snapshotItem(NotificationItem item, DateTime now, String Function(RepetitionData)? repeatLabel) => {
+        ...item.toJson(),
+        'upcoming': upcoming(item, now).map((e) => e.toIso8601String()).toList(),
+        'repeatLabel': item.repetitionData != null && repeatLabel != null ? repeatLabel(item.repetitionData!) : null,
       };
 
   /// The next [count] send times of a repeating item, for the watch's list, tile and its own notifications.
@@ -178,6 +189,11 @@ class WearSync {
         return WearCommandOutcome.apply;
       case WearCommand.restore:
         return item.archived ? WearCommandOutcome.apply : WearCommandOutcome.ignore;
+      case WearCommand.enable:
+        if (item.archived || command.enabled == null) return WearCommandOutcome.ignore;
+        // Changed on the phone after the watch's switch was flipped: the phone wins, as for update
+        if (item.updatedAt != null && item.updatedAt!.isAfter(command.issuedAt)) return WearCommandOutcome.ignore;
+        return WearCommandOutcome.apply;
       case WearCommand.delete:
         return WearCommandOutcome.apply;
       default:
@@ -302,6 +318,11 @@ class WearSync {
       case WearCommand.restore:
         await manager.restoreArchivedItem(command.itemId, deferNotificationManagerCall: true);
         await notifications.showOrUpdateNotification(manager.getItem(command.itemId)!);
+        break;
+
+      case WearCommand.enable:
+        // The same call as the switch in the phone's list
+        await manager.setItemEnabled(item!, command.enabled!);
         break;
     }
   }
